@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artemis Chatbot Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C8981A;
+    --gold-light: #F8D838;
+    --navy: #1B5068;
+    --navy-dark: #143d4f;
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --border: #e0ddd6;
+    --success-bg: #f0f9f4;
+    --success-border: #34a853;
+    --success-text: #1e6b38;
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .header-logo {
+    width: 36px;
+    height: 36px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .header-text p {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Main container */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* Intro */
+  .intro {
+    margin-bottom: 32px;
+  }
+
+  .intro h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .intro p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .intro a {
+    color: var(--navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .intro a:hover {
+    color: var(--gold);
+  }
+
+  .step-list {
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .step-num {
+    width: 22px;
+    height: 22px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Form */
+  .form-card {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 28px 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .question-group {
+    margin-bottom: 28px;
+  }
+
+  .question-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .question-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .question-hint {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  /* Star rating */
+  .star-rating {
+    display: flex;
+    gap: 6px;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .star-rating input {
+    display: none;
+  }
+
+  .star-rating label {
+    cursor: pointer;
+    font-size: 32px;
+    color: var(--border);
+    transition: color 0.15s;
+    line-height: 1;
+  }
+
+  .star-rating label:hover,
+  .star-rating label:hover ~ label,
+  .star-rating input:checked ~ label {
+    color: var(--gold);
+  }
+
+  /* Radio options */
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .radio-option {
+    position: relative;
+  }
+
+  .radio-option input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .radio-option label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s;
+    background: #fff;
+  }
+
+  .radio-option label:hover {
+    border-color: var(--navy);
+    background: #f8fafb;
+  }
+
+  .radio-option input:checked + label {
+    border-color: var(--navy);
+    background: #f0f5f8;
+    font-weight: 500;
+  }
+
+  .radio-dot {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.15s;
+  }
+
+  .radio-option input:checked + label .radio-dot {
+    border-color: var(--navy);
+  }
+
+  .radio-option input:checked + label .radio-dot::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 8px;
+    height: 8px;
+    background: var(--navy);
+    border-radius: 50%;
+  }
+
+  /* Textarea */
+  textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    resize: vertical;
+    transition: border-color 0.15s;
+    background: #fff;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(27, 80, 104, 0.1);
+  }
+
+  textarea::placeholder {
+    color: #b0b0b0;
+  }
+
+  /* Input */
+  input[type="text"],
+  input[type="email"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    transition: border-color 0.15s;
+    background: #fff;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus {
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(27, 80, 104, 0.1);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* Submit */
+  .submit-btn {
+    width: 100%;
+    padding: 14px 24px;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .submit-btn:hover {
+    background: var(--navy-dark);
+  }
+
+  .submit-btn:active {
+    transform: scale(0.995);
+  }
+
+  /* Success state */
+  .success-message {
+    display: none;
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .success-message.visible {
+    display: block;
+  }
+
+  .success-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--success-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .success-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: #fff;
+    stroke-width: 3;
+    fill: none;
+  }
+
+  .success-message h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--success-text);
+    margin-bottom: 8px;
+  }
+
+  .success-message p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 24px 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .container { padding: 24px 16px 48px; }
+    .form-card { padding: 20px 16px; }
+    .intro h2 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">A</div>
+  <div class="header-text">
+    <h1>Artemis Modern Aesthetics</h1>
+    <p>Medford, New Jersey</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="intro">
+    <h2>Chatbot Feedback</h2>
+    <p>Thank you for taking a few minutes to test our new website chatbot. Your feedback will help us make it better before we go live.</p>
+    <ol class="step-list">
+      <li>
+        <span class="step-num">1</span>
+        <span>First, <a href="https://tmccann124.github.io/artemis-chatbot-demo/" target="_blank" rel="noopener">open the chatbot demo</a> and click the chat icon in the bottom-right corner</span>
+      </li>
+      <li>
+        <span class="step-num">2</span>
+        <span>Try out the different flows — skincare, supplements, FAQ, etc.</span>
+      </li>
+      <li>
+        <span class="step-num">3</span>
+        <span>Come back here and share your thoughts below</span>
+      </li>
+    </ol>
+  </div>
+
+  <form class="form-card" id="feedbackForm">
+
+    <!-- Q1: Overall Rating -->
+    <div class="question-group">
+      <span class="question-label">Overall, how would you rate the chatbot experience?</span>
+      <span class="question-hint">1 = Poor, 5 = Excellent</span>
+      <div class="star-rating">
+        <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="5 — Excellent">&#9733;</label>
+        <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 — Very Good">&#9733;</label>
+        <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 — Good">&#9733;</label>
+        <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 — Fair">&#9733;</label>
+        <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 — Poor">&#9733;</label>
+      </div>
+    </div>
+
+    <!-- Q2: Easy to use? -->
+    <div class="question-group">
+      <span class="question-label">Was the chatbot easy to navigate?</span>
+      <span class="question-hint">Could you find what you were looking for without confusion?</span>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="easy-yes" name="ease" value="Very easy">
+          <label for="easy-yes"><span class="radio-dot"></span>Very easy — everything was clear</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="easy-mostly" name="ease" value="Mostly easy">
+          <label for="easy-mostly"><span class="radio-dot"></span>Mostly easy, but I got stuck once or twice</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="easy-confusing" name="ease" value="Confusing">
+          <label for="easy-confusing"><span class="radio-dot"></span>It was confusing in places</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3: Product recommendations helpful? -->
+    <div class="question-group">
+      <span class="question-label">Did the product recommendations feel relevant?</span>
+      <span class="question-hint">Think about the skincare bundles or supplement suggestions.</span>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="rec-yes" name="recommendations" value="Very relevant">
+          <label for="rec-yes"><span class="radio-dot"></span>Yes, they felt spot-on for my needs</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="rec-somewhat" name="recommendations" value="Somewhat relevant">
+          <label for="rec-somewhat"><span class="radio-dot"></span>Somewhat — I'd want a bit more customization</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="rec-no" name="recommendations" value="Not relevant">
+          <label for="rec-no"><span class="radio-dot"></span>Not really — the suggestions didn't match me</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="rec-na" name="recommendations" value="Did not try">
+          <label for="rec-na"><span class="radio-dot"></span>I didn't try the product recommendations</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4: Tone & voice -->
+    <div class="question-group">
+      <span class="question-label">How did the chatbot's tone feel?</span>
+      <span class="question-hint">Did it sound professional and trustworthy for a medical practice?</span>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="tone-perfect" name="tone" value="Professional and warm">
+          <label for="tone-perfect"><span class="radio-dot"></span>Professional and warm — just right</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="tone-formal" name="tone" value="Too formal">
+          <label for="tone-formal"><span class="radio-dot"></span>A bit too formal or clinical</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="tone-casual" name="tone" value="Too casual">
+          <label for="tone-casual"><span class="radio-dot"></span>A bit too casual for a doctor's office</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5: Would you shop? -->
+    <div class="question-group">
+      <span class="question-label">After using the chatbot, would you be more likely to purchase a recommended product?</span>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" id="buy-yes" name="purchase" value="Yes">
+          <label for="buy-yes"><span class="radio-dot"></span>Yes, definitely</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="buy-maybe" name="purchase" value="Maybe">
+          <label for="buy-maybe"><span class="radio-dot"></span>Maybe — I'd want to learn more first</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="buy-no" name="purchase" value="No">
+          <label for="buy-no"><span class="radio-dot"></span>Probably not</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6: Anything confusing? -->
+    <div class="question-group">
+      <span class="question-label">Was anything confusing or missing?</span>
+      <span class="question-hint">Any dead ends, unclear options, or information you expected but didn't find?</span>
+      <textarea name="confusing" placeholder="e.g., I wasn't sure what 'prejuvenation' meant, or I wanted to see pricing..."></textarea>
+    </div>
+
+    <!-- Q7: What would you add? -->
+    <div class="question-group">
+      <span class="question-label">What would make this chatbot more useful for you?</span>
+      <textarea name="suggestions" placeholder="e.g., Before/after photos, pricing info, ability to chat with a real person..."></textarea>
+    </div>
+
+    <!-- Q8: Open comments -->
+    <div class="question-group">
+      <span class="question-label">Any other thoughts or comments?</span>
+      <textarea name="comments" placeholder="We appreciate any additional feedback..."></textarea>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Name (optional) -->
+    <div class="question-group">
+      <span class="question-label">Your name <span style="font-weight:400;color:var(--text-muted)">(optional)</span></span>
+      <input type="text" name="name" placeholder="First name is fine">
+    </div>
+
+    <!-- Email (optional) -->
+    <div class="question-group">
+      <span class="question-label">Your email <span style="font-weight:400;color:var(--text-muted)">(optional, if you'd like us to follow up)</span></span>
+      <input type="email" name="email" placeholder="you@example.com">
+    </div>
+
+    <button type="submit" class="submit-btn">Submit Feedback</button>
+  </form>
+
+  <div class="success-message" id="successMessage">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h3>Thank you for your feedback</h3>
+    <p>Your input will help us refine the chatbot before launch. We appreciate you taking the time.</p>
+  </div>
+</div>
+
+<footer class="footer">
+  <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+</footer>
+
+<script>
+document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const data = new FormData(form);
+  const responses = {};
+
+  for (const [key, value] of data.entries()) {
+    responses[key] = value;
+  }
+
+  responses.timestamp = new Date().toISOString();
+
+  // Build email body with all feedback
+  const subject = encodeURIComponent('Chatbot Feedback - ' + (responses.name || 'Anonymous'));
+  const body = encodeURIComponent(
+    'CHATBOT FEEDBACK\n' +
+    '================\n\n' +
+    'Overall Rating: ' + (responses.rating || 'Not rated') + '/5\n' +
+    'Ease of Use: ' + (responses.ease || 'Not answered') + '\n' +
+    'Recommendations: ' + (responses.recommendations || 'Not answered') + '\n' +
+    'Tone: ' + (responses.tone || 'Not answered') + '\n' +
+    'Likely to Purchase: ' + (responses.purchase || 'Not answered') + '\n\n' +
+    'Confusing/Missing:\n' + (responses.confusing || 'None') + '\n\n' +
+    'Suggestions:\n' + (responses.suggestions || 'None') + '\n\n' +
+    'Other Comments:\n' + (responses.comments || 'None') + '\n\n' +
+    'Name: ' + (responses.name || 'Anonymous') + '\n' +
+    'Email: ' + (responses.email || 'Not provided') + '\n' +
+    'Submitted: ' + responses.timestamp
+  );
+
+  // Open mailto to send feedback to Dr. McCann
+  window.open('mailto:tom@mccannmd.com?subject=' + subject + '&body=' + body, '_blank');
+
+  // Show success and hide form
+  form.style.display = 'none';
+  document.getElementById('successMessage').classList.add('visible');
+
+  // Scroll to success message
+  document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+
+</body>
+</html>
